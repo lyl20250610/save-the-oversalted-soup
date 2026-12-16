@@ -21,9 +21,14 @@ Why it works: replacing half the soup with unsalted water and vegetables roughly
 
 
 def main() -> None:
-    # Gate: at most 120 words. Keep a safety margin under it.
+    # Brief: at most 120 words. Gate: 1 to 780 UTF-8 characters.
+    # Keep a safety margin under both, and fail loudly if the plan
+    # ever drifts past either limit or loses its numbered steps.
     words = len(PLAN.split())
     assert words <= 120, words
+    assert 1 <= len(PLAN) <= 780, len(PLAN)
+    for step in ("1.", "2.", "3.", "4.", "5.", "Why it works:"):
+        assert step in PLAN, step
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
